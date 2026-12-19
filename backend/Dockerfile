@@ -49,6 +49,10 @@ RUN npm prune --omit=dev
 RUN mkdir -p /app/node_modules/@strapi/admin/dist/server/server/build \
  && cp -r ./dist/build/* /app/node_modules/@strapi/admin/dist/server/server/build/ || true
 
+# Git sha of the build, reported as the "release" of error events (src/lib/hub.ts).
+ARG GIT_SHA=""
+ENV APP_RELEASE=${GIT_SHA}
+
 EXPOSE 1337
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=5 \
