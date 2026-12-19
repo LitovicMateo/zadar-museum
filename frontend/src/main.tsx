@@ -6,9 +6,12 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import App from './App.tsx';
 import ErrorBoundary from './components/UI/ErrorBoundary.tsx';
+import { startErrorReporting } from './lib/hub';
 import { AuthProvider } from './providers/AuthProvider.tsx';
 
 import './index.css';
+
+startErrorReporting();
 
 const queryClient = new QueryClient({
 	defaultOptions: {

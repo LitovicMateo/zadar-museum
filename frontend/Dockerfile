@@ -23,6 +23,10 @@ RUN NODE_ENV=development npm ci --no-audit --progress=false --unsafe-perm=true
 COPY . .
 ARG VITE_API_ROOT
 ENV VITE_API_ROOT=$VITE_API_ROOT
+# Project Hub error reports (src/lib/hub.ts). Public by design; empty means no reports.
+ARG VITE_HUB_INGEST_KEY=""
+ARG VITE_APP_RELEASE=""
+ENV VITE_HUB_INGEST_KEY=$VITE_HUB_INGEST_KEY VITE_APP_RELEASE=$VITE_APP_RELEASE
 RUN npm run build
 
 # Production stage

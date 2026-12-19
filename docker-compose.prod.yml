@@ -69,6 +69,10 @@ services:
       NODE_ENV: production
       PUBLIC_URL: ${PUBLIC_URL}
       PROXY: ${PROXY}
+      # Project Hub error reports (backend/src/lib/hub.ts). Unset key means no reports.
+      HUB_INGEST_KEY: ${HUB_INGEST_KEY:-}
+      HUB_INGEST_URL: ${HUB_INGEST_URL:-}
+      APP_ENV: production
     command: npm run start
     depends_on:
       postgres:

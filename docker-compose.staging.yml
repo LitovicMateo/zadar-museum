@@ -60,6 +60,10 @@ services:
       # Allow browser requests from staging host root
       CORS_ORIGINS: "http://localhost"
       NODE_ENV: production
+      # Project Hub error reports (backend/src/lib/hub.ts). Unset key means no reports.
+      HUB_INGEST_KEY: ${HUB_INGEST_KEY:-}
+      HUB_INGEST_URL: ${HUB_INGEST_URL:-}
+      APP_ENV: staging
       PUBLIC_URL: "http://localhost"
       PROXY: "http://localhost"
     command: npm run start

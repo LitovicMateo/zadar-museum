@@ -1,5 +1,7 @@
 import React from 'react';
 
+import { reportError } from '../../lib/hub';
+
 type State = { hasError: boolean; error?: Error };
 
 export default class ErrorBoundary extends React.Component<{ children: React.ReactNode }, State> {
@@ -12,9 +14,13 @@ export default class ErrorBoundary extends React.Component<{ children: React.Rea
 		return { hasError: true };
 	}
 
-	componentDidCatch(error: Error) {
+	componentDidCatch(error: Error, info: React.ErrorInfo) {
 		// eslint-disable-next-line no-console
 		console.error('[ErrorBoundary] caught error', error);
+		reportError(`${error.name}: ${error.message}`, error.stack, {
+			kind: 'react-error-boundary',
+			componentStack: info.componentStack?.slice(0, 4000)
+		});
 		this.setState({ error });
 	}
 

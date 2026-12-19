@@ -10,6 +10,8 @@ export default ({ env }) => {
   return [
     "strapi::logger",
     "strapi::errors",
+    // Reports 5xx errors to Project Hub (src/middlewares/hub-errors.ts).
+    "global::hub-errors",
     "strapi::security",
     {
       name: "strapi::cors",

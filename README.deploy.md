@@ -161,3 +161,18 @@ Plain-cron alternative (instead of the timer):
 ### SSL certificates
 
 Certificates are issued by the certbot sidecar and auto-renewed (12 h loop); nginx reloads every 6 h to pick up renewed certs — no manual action needed. For a from-scratch re-issuance, temporarily swap nginx to `nginx/nginx.ssl-init.conf` (HTTP-only ACME bootstrap), run `certbot certonly --webroot -w /var/www/certbot -d ovdjejekosarkasve.com -d www.ovdjejekosarkasve.com`, then switch back to `nginx.prod.conf`.
+
+## Error reports (Project Hub)
+
+Server errors (5xx) from the backend and uncaught browser errors from the frontend go to
+Project Hub, under the `zadar-museum` project. Both use that project's ingest key from the
+hub's settings page; without it nothing is sent.
+
+- **Backend:** add `HUB_INGEST_KEY=<key>` to the `.env` file on the VPS and recreate the
+  backend container (`docker compose -f docker-compose.prod.yml up -d backend`). Staging
+  reads the same variable and reports with environment `staging`.
+- **Frontend:** add a repository variable `HUB_INGEST_KEY` (Settings → Secrets and
+  variables → Actions → Variables). `publish-frontend.yml` passes it to the image build. It
+  ends up in the public bundle by design: all it allows is sending error reports.
+
+Each image also reports the git sha it was built from as the release.
